@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Password Generator</title>
+    <!-- Favicon placeholder -->
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Password Generator</h1>
+        </header>
+        
+        <!-- Result display section -->
+        <section class="result-container">
+            <!-- Using readonly input for password display as requested -->
+            <input type="text" id="result" class="result-input" value="P4$5W0rD!" readonly aria-label="Generated Password" aria-live="polite">
+            
+            <!-- Copy button -->
+            <button class="btn" id="clipboard" title="Copy to clipboard" aria-label="Copy generated password to clipboard">
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+            </button>
+        </section>
+
+        <!-- Strength indicator section -->
+        <section class="strength-container">
+            <div class="strength-header">
+                <span>Strength:</span>
+                <span id="strength-text">None</span>
+            </div>
+            <div class="strength-bar-container">
+                <div id="strength-bar" class="strength-bar"></div>
+            </div>
+        </section>
+
+        <!-- Settings section -->
+        <section class="settings">
+            <!-- Password length slider -->
+            <div class="setting length-setting">
+                <label for="length">Password Length (<span id="length-val">12</span>)</label>
+                <input type="range" id="length" name="length" min="4" max="32" value="12">
+            </div>
+            
+            <!-- Checkbox options -->
+            <div class="setting">
+                <label for="uppercase">Include Uppercase Letters</label>
+                <input type="checkbox" id="uppercase" name="uppercase" checked>
+            </div>
+            
+            <div class="setting">
+                <label for="lowercase">Include Lowercase Letters</label>
+                <input type="checkbox" id="lowercase" name="lowercase" checked>
+            </div>
+            
+            <div class="setting">
+                <label for="numbers">Include Numbers</label>
+                <input type="checkbox" id="numbers" name="numbers" checked>
+            </div>
+            
+            <div class="setting">
+                <label for="symbols">Include Symbols</label>
+                <input type="checkbox" id="symbols" name="symbols" checked>
+            </div>
+        </section>
+
+        <!-- Generate Action -->
+        <button class="btn btn-large" id="generate" aria-label="Generate a new random password">Generate Password</button>
+        
+    </main>
+
+    <!-- Footer text -->
+    <footer>
+        <p><small>&copy; 2026 Password Generator. Built with HTML, CSS, and JS.</small></p>
+    </footer>
+
+    <!-- Link to external JS -->
+    <script src="script.js"></script>
+</body>
+</html>
